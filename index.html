@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>たてほん｜小説を縦書きPDFに変換・作成できる無料ツール（表紙・挿絵対応）</title>
+<meta name="description" content="たてほんは、小説の原稿を貼るだけで縦書きPDFに変換・作成できる無料ツールです。登録不要・ブラウザだけで動作し、原稿は外部に送信されません。表紙・挿絵・段組み・ページ番号・行間や行数の細かい調整、見開きプレビューに対応。同人誌やDLsite向けの小説PDF作成に。">
+<meta name="keywords" content="小説,縦書き,PDF,変換,作成,無料,同人誌,DLsite,組版,表紙,挿絵,ブラウザ">
+<link rel="canonical" href="https://lagna69.github.io/tatehon-novels/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238a5a2b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='serif'%3E縦%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="たてほん">
+<meta property="og:title" content="たてほん｜小説を縦書きPDFに変換・作成できる無料ツール（表紙・挿絵対応）">
+<meta property="og:description" content="たてほんは、小説の原稿を貼るだけで縦書きPDFに変換・作成できる無料ツールです。登録不要・ブラウザだけで動作し、原稿は外部に送信されません。表紙・挿絵・段組み・ページ番号・行間や行数の細かい調整、見開きプレビューに対応。同人誌やDLsite向けの小説PDF作成に。">
+<meta property="og:url" content="https://lagna69.github.io/tatehon-novels/">
+<meta property="og:image" content="https://lagna69.github.io/tatehon-novels/og.svg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="たてほん｜小説を縦書きPDFに変換・作成できる無料ツール（表紙・挿絵対応）">
+<meta name="twitter:description" content="たてほんは、小説の原稿を貼るだけで縦書きPDFに変換・作成できる無料ツールです。登録不要・ブラウザだけで動作し、原稿は外部に送信されません。表紙・挿絵・段組み・ページ番号・行間や行数の細かい調整、見開きプレビューに対応。同人誌やDLsite向けの小説PDF作成に。">
+<meta name="twitter:image" content="https://lagna69.github.io/tatehon-novels/og.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "たてほん",
+  "url": "https://lagna69.github.io/tatehon-novels/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ja",
+  "description": "たてほんは、小説の原稿を貼るだけで縦書きPDFに変換・作成できる無料ツールです。登録不要・ブラウザだけで動作し、原稿は外部に送信されません。表紙・挿絵・段組み・ページ番号・行間や行数の細かい調整、見開きプレビューに対応。同人誌やDLsite向けの小説PDF作成に。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "featureList": ["小説の縦書きPDF変換", "表紙・挿絵の挿入", "段組み", "見開きプレビュー", "行間・行数の調整", "ページ番号・柱の設定"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@400;600;700&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style id="page-size-style"></style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">縦</div>
+    <div>
+      <h1>たてほん</h1>
+      <p>小説を縦書きPDFに変換・作成｜プレビューを見ながら組版</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="toggle-editor" type="button" class="btn ghost">本文欄を隠す</button>
+    <button id="undo-btn" type="button" class="btn ghost" disabled>元に戻す</button>
+    <label class="btn ghost file-btn">txt読込<input id="txt-file" type="file" accept=".txt,text/plain" hidden></label>
+    <button id="export-txt" type="button" class="btn ghost">txt保存</button>
+    <button id="export-project" type="button" class="btn ghost">プロジェクト保存</button>
+    <label class="btn ghost file-btn">プロジェクト読込<input id="project-file" type="file" accept=".json,application/json" hidden></label>
+    <button id="print-btn" type="button" class="btn primary">PDF出力（印刷）</button>
+  </div>
+</header>
+
+<main class="layout" id="layout">
+  <!-- 設定 -->
+  <aside class="panel settings" aria-label="レイアウト設定">
+    <details open>
+      <summary>ページ・文字</summary>
+      <div class="section-body">
+        <label class="field">
+          <span>ページサイズ</span>
+          <select id="page-size">
+            <option value="A6">A6（105 × 148mm）</option>
+            <option value="B6">B6（128 × 182mm）</option>
+            <option value="A5" selected>A5（148 × 210mm）</option>
+            <option value="B5">B5（182 × 257mm）</option>
+            <option value="A4">A4（210 × 297mm）</option>
+            <option value="A5S">A5正方形（148 × 148mm）</option>
+            <option value="B5S">B5正方形（182 × 182mm）</option>
+            <option value="custom">カスタム</option>
+          </select>
+        </label>
+        <div class="grid2" id="custom-size" hidden>
+          <label class="field"><span>幅 mm</span><input id="custom-w" type="number" min="50" max="500" step="1" value="148"></label>
+          <label class="field"><span>高さ mm</span><input id="custom-h" type="number" min="50" max="500" step="1" value="210"></label>
+        </div>
+        <label class="check"><input id="landscape" type="checkbox"> 横向きページにする</label>
+
+        <div class="field">
+          <span>書字方向</span>
+          <div class="segmented" role="radiogroup" aria-label="書字方向">
+            <label><input type="radio" name="writing" value="vertical" checked><span>縦書き</span></label>
+            <label><input type="radio" name="writing" value="horizontal"><span>横書き</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span>開始ページ（左右どちらから始めるか）</span>
+          <div class="segmented" role="radiogroup" aria-label="開始ページ">
+            <label><input type="radio" name="start-side" value="right" checked><span>右ページから</span></label>
+            <label><input type="radio" name="start-side" value="left"><span>左ページから</span></label>
+          </div>
+          <small class="hint">見開きの並び・ページ番号の外側／内側・とじしろ側に反映されます。</small>
+        </div>
+
+        <label class="field">
+          <span>フォント</span>
+          <select id="font-family">
+            <option value="'Shippori Mincho','Noto Serif JP',serif" selected>しっぽり明朝</option>
+            <option value="'Noto Serif JP',serif">Noto Serif JP（明朝）</option>
+            <option value="'Zen Old Mincho','Noto Serif JP',serif">Zen Old Mincho</option>
+            <option value="'Noto Sans JP',sans-serif">Noto Sans JP（ゴシック）</option>
+            <option value="'Hiragino Mincho ProN','Yu Mincho',serif">端末の明朝</option>
+            <option value="'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif">端末のゴシック</option>
+          </select>
+        </label>
+
+        <div class="slider-field">
+          <label for="font-size">文字サイズ <output id="font-size-out">10 pt</output></label>
+          <div class="slider-row"><input id="font-size" type="range" min="7" max="18" step="0.1" value="10"><input id="font-size-num" type="number" min="7" max="18" step="0.1" value="10"></div>
+        </div>
+        <div class="slider-field">
+          <label for="letter-spacing">文字間隔 <output id="letter-spacing-out">0 em</output></label>
+          <div class="slider-row"><input id="letter-spacing" type="range" min="-0.05" max="0.3" step="0.005" value="0"><input id="letter-spacing-num" type="number" min="-0.05" max="0.3" step="0.005" value="0"></div>
+        </div>
+
+        <div class="field">
+          <span>行数と行間の連動</span>
+          <div class="segmented" role="radiogroup" aria-label="行数と行間の連動">
+            <label><input type="radio" name="lock-mode" value="lines" checked><span>行数を固定</span></label>
+            <label><input type="radio" name="lock-mode" value="spacing"><span>行間を固定</span></label>
+          </div>
+          <small class="hint">行数を固定すると行間が自動計算され、行間を固定すると行数が自動計算されます。どちらも下で細かく変更できます。</small>
+        </div>
+        <div class="slider-field">
+          <label for="lines-per-page">1段あたりの行数 <output id="lines-out">15 行</output></label>
+          <div class="slider-row"><input id="lines-per-page" type="range" min="5" max="40" step="1" value="15"><input id="lines-num" type="number" min="5" max="40" step="1" value="15"></div>
+        </div>
+        <div class="slider-field">
+          <label for="line-height">行間（行の高さ ÷ 文字サイズ） <output id="line-height-out">1.80</output></label>
+          <div class="slider-row"><input id="line-height" type="range" min="1.1" max="3" step="0.01" value="1.8"><input id="line-height-num" type="number" min="1.1" max="3" step="0.01" value="1.8"></div>
+        </div>
+        <p class="derived" id="derived-info"></p>
+        <p class="warn" id="pitch-warn" hidden>行間が狭すぎて文字が重なる可能性があります。行数を減らすか文字を小さくしてください。</p>
+      </div>
+    </details>
+
+    <details open>
+      <summary>表紙</summary>
+      <div class="section-body">
+        <label class="check"><input id="cover-enabled" type="checkbox"> 表紙ページを付ける（本文の前に1ページ）</label>
+        <div id="cover-thumb-wrap" hidden>
+          <img id="cover-thumb" class="cover-thumb" alt="表紙画像のプレビュー">
+          <p class="hint" id="cover-info"></p>
+        </div>
+        <div class="row-buttons">
+          <label class="btn ghost file-btn" style="flex:1">表紙画像を選ぶ<input id="cover-file" type="file" accept="image/*" hidden></label>
+          <button type="button" class="btn ghost" id="cover-remove" hidden>画像を外す</button>
+        </div>
+        <label class="field">
+          <span>画像の表示方法</span>
+          <select id="cover-mode">
+            <option value="crop" selected>全面に敷く（はみ出す部分は切り取る）</option>
+            <option value="contain">全面に収める（余った部分は背景色）</option>
+            <option value="inset">余白の内側に収める</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>背景色（画像の余り・画像なしのとき）</span>
+          <span class="color-row"><input id="cover-bg" type="color" value="#f7f1e3"><input id="cover-bg-text" type="text" value="#f7f1e3" spellcheck="false"></span>
+        </label>
+        <label class="check"><input id="cover-count-numbering" type="checkbox"> ページ番号に表紙を含める（通常は含めない）</label>
+        <label class="check"><input id="cover-overlay" type="checkbox"> 表紙にタイトル・著者名を重ねる</label>
+        <div id="cover-overlay-fields" hidden>
+          <label class="field"><span>表紙タイトル</span><input id="cover-title" type="text" placeholder="例：備品室のマリア"></label>
+          <label class="field"><span>著者名・サークル名</span><input id="cover-author" type="text" placeholder="例：○○サークル"></label>
+          <label class="field">
+            <span>文字の場所</span>
+            <select id="cover-title-pos">
+              <option value="top-center" selected>上・中央</option>
+              <option value="center">中央</option>
+              <option value="bottom-center">下・中央</option>
+              <option value="right-vertical">右側・縦書き</option>
+              <option value="left-vertical">左側・縦書き</option>
+            </select>
+          </label>
+          <div class="slider-field">
+            <label for="cover-title-size">タイトルの文字サイズ <output id="cover-title-size-out">28 pt</output></label>
+            <div class="slider-row"><input id="cover-title-size" type="range" min="12" max="60" step="1" value="28"><input id="cover-title-size-num" type="number" min="12" max="60" step="1" value="28"></div>
+          </div>
+          <label class="field">
+            <span>文字の色</span>
+            <span class="color-row"><input id="cover-title-color" type="color" value="#2b2620"><input id="cover-title-color-text" type="text" value="#2b2620" spellcheck="false"></span>
+          </label>
+        </div>
+        <p class="hint">表紙にはページ番号・タイトル（柱）は付きません。本文の開始ページ（右／左）は表紙の次のページから数えます。</p>
+      </div>
+    </details>
+
+    <details open>
+      <summary>段組み・余白</summary>
+      <div class="section-body">
+        <label class="field">
+          <span>段組み</span>
+          <select id="columns">
+            <option value="1" selected>1段（段組みなし）</option>
+            <option value="2">2段</option>
+            <option value="3">3段</option>
+          </select>
+        </label>
+        <div class="slider-field">
+          <label for="column-gap">段の間隔 <output id="column-gap-out">8 mm</output></label>
+          <div class="slider-row"><input id="column-gap" type="range" min="0" max="30" step="0.5" value="8"><input id="column-gap-num" type="number" min="0" max="30" step="0.5" value="8"></div>
+        </div>
+        <div class="grid2">
+          <div class="slider-field"><label>天（上）<output id="margin-top-out"></output></label><div class="slider-row"><input id="margin-top" type="range" min="0" max="60" step="0.5" value="18"><input id="margin-top-num" type="number" min="0" max="60" step="0.5" value="18"></div></div>
+          <div class="slider-field"><label>地（下）<output id="margin-bottom-out"></output></label><div class="slider-row"><input id="margin-bottom" type="range" min="0" max="60" step="0.5" value="18"><input id="margin-bottom-num" type="number" min="0" max="60" step="0.5" value="18"></div></div>
+          <div class="slider-field"><label>のど（内側）<output id="margin-inner-out"></output></label><div class="slider-row"><input id="margin-inner" type="range" min="0" max="60" step="0.5" value="18"><input id="margin-inner-num" type="number" min="0" max="60" step="0.5" value="18"></div></div>
+          <div class="slider-field"><label>小口（外側）<output id="margin-outer-out"></output></label><div class="slider-row"><input id="margin-outer" type="range" min="0" max="60" step="0.5" value="15"><input id="margin-outer-num" type="number" min="0" max="60" step="0.5" value="15"></div></div>
+        </div>
+        <label class="check"><input id="indent" type="checkbox"> 段落の頭を自動で一字下げる</label>
+        <label class="check"><input id="avoid-widow" type="checkbox"> 段落がページ最後の1行だけ残る場合は次ページへ送る</label>
+      </div>
+    </details>
+
+    <details open>
+      <summary>ページ番号・タイトル</summary>
+      <div class="section-body">
+        <label class="check"><input id="show-page-num" type="checkbox" checked> ページ番号を表示</label>
+        <div class="grid2">
+          <label class="field"><span>開始ページ番号</span><input id="start-page-num" type="number" min="0" max="9999" step="1" value="1"></label>
+          <label class="field"><span>番号の形式</span>
+            <select id="page-num-format">
+              <option value="plain" selected>1</option>
+              <option value="dash">- 1 -</option>
+              <option value="paren">（1）</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>ページ番号の場所</span>
+          <select id="page-num-pos">
+            <option value="bottom-outer" selected>下・外側</option>
+            <option value="bottom-center">下・中央</option>
+            <option value="bottom-inner">下・内側</option>
+            <option value="top-outer">上・外側</option>
+            <option value="top-center">上・中央</option>
+            <option value="top-inner">上・内側</option>
+          </select>
+        </label>
+        <label class="check"><input id="show-title" type="checkbox"> タイトル（柱）を表示</label>
+        <label class="field"><span>右ページのタイトル</span><input id="title-right" type="text" placeholder="例：備品室のマリア"></label>
+        <label class="field"><span>左ページのタイトル</span><input id="title-left" type="text" placeholder="空欄なら右ページと同じ"></label>
+        <label class="field"><span>タイトルの場所</span>
+          <select id="title-pos">
+            <option value="top-outer" selected>上・外側</option>
+            <option value="top-center">上・中央</option>
+            <option value="top-inner">上・内側</option>
+            <option value="bottom-outer">下・外側</option>
+            <option value="bottom-center">下・中央</option>
+            <option value="bottom-inner">下・内側</option>
+          </select>
+        </label>
+        <div class="slider-field">
+          <label for="header-size">番号・タイトルの文字サイズ <output id="header-size-out">8 pt</output></label>
+          <div class="slider-row"><input id="header-size" type="range" min="5" max="14" step="0.5" value="8"><input id="header-size-num" type="number" min="5" max="14" step="0.5" value="8"></div>
+        </div>
+        <label class="check"><input id="hide-first-header" type="checkbox" checked> 最初のページでは番号・タイトルを隠す</label>
+      </div>
+    </details>
+
+    <details open>
+      <summary>挿絵画像</summary>
+      <div class="section-body">
+        <label class="btn ghost file-btn wide">画像を追加（複数可）<input id="image-file" type="file" accept="image/*" multiple hidden></label>
+        <p class="hint">追加したら「カーソル位置に挿入」で本文へ入ります。本文中に <code>[[挿絵:名前]]</code> の行が入ります。画像をこの画面へドラッグ＆ドロップしても追加できます。</p>
+        <div id="image-list" class="image-list"><p class="hint">まだ画像がありません。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>プレビュー表示</summary>
+      <div class="section-body">
+        <div class="field">
+          <span>表示方法</span>
+          <div class="segmented" role="radiogroup" aria-label="プレビュー表示">
+            <label><input type="radio" name="preview-mode" value="spread" checked><span>見開き</span></label>
+            <label><input type="radio" name="preview-mode" value="single"><span>1ページ</span></label>
+          </div>
+        </div>
+        <div class="slider-field">
+          <label for="zoom">拡大率 <output id="zoom-out">自動</output></label>
+          <div class="slider-row"><input id="zoom" type="range" min="30" max="200" step="5" value="100"><input id="zoom-num" type="number" min="30" max="200" step="5" value="100"></div>
+        </div>
+        <label class="check"><input id="zoom-auto" type="checkbox" checked> 画面幅に合わせて自動調整</label>
+        <label class="check"><input id="sync-cursor" type="checkbox" checked> 本文欄をクリックしたら該当ページへ移動</label>
+        <button id="reset-settings" type="button" class="btn ghost wide">設定を初期値に戻す</button>
+        <button id="clear-data" type="button" class="btn ghost wide">保存データをすべて消す（原稿・画像・設定）</button>
+        <p class="hint">原稿や画像はこのブラウザの中にだけ自動保存されています。共用PCなどで使った後は、ここから消せます。</p>
+      </div>
+    </details>
+  </aside>
+
+  <!-- 本文 -->
+  <section class="panel editor" id="editor-panel" aria-label="本文入力">
+    <div class="editor-head">
+      <h2>本文</h2>
+      <span id="char-count" class="hint"></span>
+    </div>
+    <div class="marker-bar">
+      <button type="button" class="chip" data-insert="[[改ページ]]">改ページ</button>
+      <button type="button" class="chip" data-insert="[[空白ページ]]">空白ページ</button>
+      <button type="button" class="chip" data-insert="[[改段]]">改段</button>
+      <span class="hint">カーソル位置の行に入ります</span>
+    </div>
+    <textarea id="source" spellcheck="false" placeholder="ここに小説本文を入力してください。改行・空行はそのまま反映されます。"></textarea>
+    <p class="hint editor-note">入力内容と設定はこのブラウザに自動保存されます（画像が大きい場合は保存できないことがあります。大事な原稿はtxt／プロジェクト保存もしてください）。</p>
+  </section>
+
+  <!-- プレビュー -->
+  <section class="preview-wrap" aria-label="プレビュー">
+    <div class="preview-head">
+      <div>
+        <h2>プレビュー</h2>
+        <p class="hint">行をクリックすると、その段落の前に空行を入れて次ページへ押し出したり、改ページを入れたりできます。</p>
+      </div>
+      <span id="page-count" class="page-count"></span>
+    </div>
+    <div id="preview" class="preview"></div>
+  </section>
+</main>
+
+
+<section class="about" aria-label="たてほんについて">
+  <div class="about-inner">
+    <h2>たてほんとは ― 小説を縦書きPDFに変換・作成できる無料ツール</h2>
+    <p>たてほんは、小説の原稿テキストを貼るだけで、縦書きの本の形に組版してPDFにできる無料のWebツールです。登録は不要で、ブラウザだけで動きます。原稿や画像は外部のサーバーへ送信されず、すべてお使いの端末の中で処理されるので、未発表の原稿でも安心して使えます。</p>
+    <p>同人誌の本文PDF、DLsiteなどで販売する小説PDF、文学フリマ向けの本づくりなど、「書いた小説を本の形にしたい」ときに使えます。横書きにも切り替えられるので、エッセイやレポートのPDF作成にも対応します。</p>
+    <h3>できること</h3>
+    <ul>
+      <li>原稿を貼るだけで縦書き表示。見開きプレビューで本の形を確認しながら調整できます</li>
+      <li>行間・1ページの行数・文字サイズ・余白を細かく設定（A6・B6・A5・B5・A4などの判型に対応）</li>
+      <li>表紙ページと挿絵画像の挿入、段組み（1〜3段）、ページ番号と柱（タイトル）の表示</li>
+      <li>段落がページをまたいでしまうときは、プレビューの行をクリックして次のページへ押し出せます</li>
+      <li>禁則処理と縦中横に対応。PDFは文字が選択できるテキストPDFとして出力されます</li>
+    </ul>
+    <h3>使い方</h3>
+    <ol>
+      <li>本文欄に小説の原稿を貼り付ける（txtファイルの読み込みもできます）</li>
+      <li>左の設定で判型・行数・行間などを調整し、プレビューで仕上がりを確認する</li>
+      <li>「PDF出力（印刷）」を押し、印刷画面で「PDFに保存」・余白なし・倍率100%を選ぶ</li>
+    </ol>
+    <h3>よくある質問</h3>
+    <details><summary>無料で使えますか？登録は必要ですか？</summary><p>無料で、登録も不要です。ブラウザでページを開くだけで使えます。</p></details>
+    <details><summary>原稿は外部に送信されますか？</summary><p>送信されません。組版もPDF作成もお使いのブラウザの中で行われ、原稿は端末の保存領域にだけ自動保存されます。</p></details>
+    <details><summary>同人誌やDLsiteの小説PDFに使えますか？</summary><p>使えます。A5・B6・文庫（A6）などの判型、表紙・挿絵・ページ番号に対応しているので、同人誌の本文PDFや、DLsite向けの販売用小説PDFの作成に利用できます。印刷所へ入稿する場合は、各印刷所の入稿ガイドもご確認ください。</p></details>
+    <details><summary>作ったPDFを販売・商用利用できますか？</summary><p>できます。たてほんで作ったPDFの権利は利用者のもので、販売や同人誌への使用も自由です。ツール名の表記も不要です。なお、本ツールの動作や出力結果について保証はいたしません。入稿・販売前に仕上がりをご確認ください。</p></details>
+    <details><summary>横書きのPDFも作れますか？</summary><p>作れます。設定で書字方向を横書きに切り替えられます。段組みやページ番号もそのまま使えます。</p></details>
+  </div>
+</section>
+
+<!-- 印刷（PDF）専用：プレビューの見開き順ではなく、正しいページ順で並べる -->
+<div id="print-area" aria-hidden="true"></div>
+
+<div id="line-popover" class="line-popover" hidden role="dialog" aria-label="行の操作">
+  <p id="line-popover-text"></p>
+  <button type="button" id="pop-push" class="btn primary small">段落の前に空行を入れて次ページへ押し出す</button>
+  <button type="button" id="pop-break" class="btn ghost small">この行の位置で改行する</button>
+  <button type="button" id="pop-pagebreak" class="btn ghost small">段落の前で改ページする</button>
+  <button type="button" id="pop-close" class="btn ghost small">閉じる</button>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

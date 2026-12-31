@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lagna69.github.io/tatehon-novels/sitemap.xml
