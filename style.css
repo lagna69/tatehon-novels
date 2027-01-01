@@ -342,9 +342,9 @@ body.dragging::after{
 @page{margin:0}
 /* ===== print: this is the PDF ===== */
 @media print{
+  html,body{height:auto}
   body{display:block;background:#fff}
-  .topbar,.settings,.editor,.preview-wrap,.about,.line-popover,.toast,.print-guide{display:none !important}
-  .layout{display:block}
+  .topbar,.layout,.about,.line-popover,.toast,.print-guide{display:none !important}
   #print-area{display:block}
   .page{
     --zoom:1 !important;
