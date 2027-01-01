@@ -367,6 +367,24 @@
   <button type="button" id="pop-close" class="btn ghost small">閉じる</button>
 </div>
 
+
+<dialog id="print-guide" class="print-guide" aria-labelledby="print-guide-title">
+  <h2 id="print-guide-title">PDF出力の前に、印刷設定を確認してね</h2>
+  <p>設定が違うと、表紙や本文が2ページにまたがってしまいます。印刷画面で次のように選んでください。</p>
+  <ul>
+    <li>送信先：<b>PDFに保存</b></li>
+    <li>用紙サイズ：<b id="print-guide-paper">A5</b>（サイトのページサイズと同じもの）</li>
+    <li>余白：<b>なし</b>（「デフォルト」のままだとページが割れます）</li>
+    <li>倍率：<b>100%</b>（「用紙に合わせる」は切る）</li>
+    <li>背景のグラフィック：<b>オン</b>（表紙の背景色などを出すため）</li>
+  </ul>
+  <label class="check"><input id="print-guide-hide" type="checkbox"> 次回からこの案内を表示しない</label>
+  <div class="row-buttons" style="margin-top:14px">
+    <button type="button" class="btn ghost" id="print-guide-cancel" style="flex:1">キャンセル</button>
+    <button type="button" class="btn primary" id="print-guide-go" style="flex:1">印刷画面へ進む</button>
+  </div>
+</dialog>
+
 <div id="toast" class="toast" hidden></div>
 
 <script src="app.js"></script>

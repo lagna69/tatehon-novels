@@ -328,10 +328,22 @@ body.dragging::after{
 
 #print-area{display:none}
 
+.print-guide{
+  border:1px solid var(--line);border-radius:14px;padding:22px 24px;max-width:480px;
+  width:calc(100vw - 40px);background:var(--panel);color:var(--ink);
+  box-shadow:0 20px 50px rgba(50,38,15,.3);line-height:1.75;font-size:14px;
+}
+.print-guide::backdrop{background:rgba(40,32,20,.45)}
+.print-guide h2{font-size:17px;margin-bottom:8px}
+.print-guide p{margin:0 0 10px}
+.print-guide ul{margin:0 0 12px;padding-left:1.3em}
+.print-guide b{color:var(--accent)}
+
+@page{margin:0}
 /* ===== print: this is the PDF ===== */
 @media print{
   body{display:block;background:#fff}
-  .topbar,.settings,.editor,.preview-wrap,.about,.line-popover,.toast{display:none !important}
+  .topbar,.settings,.editor,.preview-wrap,.about,.line-popover,.toast,.print-guide{display:none !important}
   .layout{display:block}
   #print-area{display:block}
   .page{
@@ -340,6 +352,8 @@ body.dragging::after{
     margin:0;
     page-break-after:always;
     break-after:page;
+    page-break-inside:avoid;
+    break-inside:avoid;
   }
   .page.last{page-break-after:auto;break-after:auto}
   .spread-spacer{display:none !important}

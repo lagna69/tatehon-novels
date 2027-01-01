@@ -1063,15 +1063,30 @@ function init() {
   });
 
   // PDF出力（ブラウザの印刷 → PDF保存）
-  $('print-btn').addEventListener('click', () => {
+  const doPrint = () => {
     render(false);
     const originalTitle = document.title;
     document.title = state.titleRight || '小説';
-    toast('印刷画面で「PDFに保存」を選び、余白「なし」・倍率100%にしてください');
     setTimeout(() => {
       window.print();
       document.title = originalTitle;
     }, 60);
+  };
+  $('print-btn').addEventListener('click', () => {
+    let hideGuide = false;
+    try { hideGuide = localStorage.getItem('tatehonHidePrintGuide') === '1'; } catch (_) { /* 無視 */ }
+    if (hideGuide) { doPrint(); return; }
+    const m = computeMetrics();
+    $('print-guide-paper').textContent = `${state.pageSize === 'custom' ? 'カスタム' : state.pageSize}（${m.pw} × ${m.ph}mm）`;
+    $('print-guide').showModal();
+  });
+  $('print-guide-cancel').addEventListener('click', () => $('print-guide').close());
+  $('print-guide-go').addEventListener('click', () => {
+    if ($('print-guide-hide').checked) {
+      try { localStorage.setItem('tatehonHidePrintGuide', '1'); } catch (_) { /* 無視 */ }
+    }
+    $('print-guide').close();
+    doPrint();
   });
 
   let resizeTimer = null;
